@@ -4,52 +4,29 @@
   <img src="https://avatars.githubusercontent.com/u/304655622?s=460" alt="Kahlus Technologies" width="320" />
 </a>
 
-<p><strong>Closed-loop intelligence for sustainable focus.</strong></p>
+<p><strong>When should a closed-loop neurodevice act, and when must it hold back?</strong></p>
 
-Kahlus is researching personalized neurotechnology designed to sense cognitive strain, model how a user's state changes, and study the transition toward recovery.
+Kahlus decides, from EEG and heart signals, when a closed-loop neurodevice should act and when it must hold back, with a guarantee that holds for each person and is proven under leakage-sealed evaluation.
 
 </div>
 
 ---
 
-## Why we're building this
+## What we work on
 
-Cognitive overload is often noticed late — after focus, motivation, or emotional regulation has already started to slip. Many consumer wearables emphasize physiological signals such as heart rate and sleep, which provide useful context about the body's state.
+**Sleep stimulation veto.** Closed-loop acoustic stimulation plays sound on slow oscillations during sleep. We forecast scored arousals from EEG and heart signals and veto a stimulus when an arousal is near. On replayed NSRR SHHS and MESA nights, the slow-oscillation trigger fires right before arousals about 4 to 5 times as often as at matched moments. This is a replay measurement. No sound was played.
 
-Kahlus is researching a more integrated sensing-and-response approach. We are building toward a system that brings together EEG, HRV, and physiological sensing with neural-state forecasting and safety-constrained taVNS research — aiming to estimate when cognitive load is building and to study, under strict safety constraints, how the nervous system might be supported toward recovery.
+**Seizure alarm.** The same question in a second setting: an alarm whose catch rate holds for each patient, not only on average across patients.
 
-## Sense · Understand · Recover
+**Foundation model, judged honestly.** We pretrain EEG and ECG encoders and test them under strictly-future, leakage-sealed evaluation, against simple baselines.
 
-**Sense** — Researching how EEG, HRV, and device telemetry can contribute to a personalized baseline.
+## How we evaluate
 
-**Understand** — Developing models intended to estimate and forecast patterns associated with cognitive fatigue, hyperarousal, and overstimulation.
+- Causal inputs only. No input window overlaps the target.
+- Sealed held-out cohorts that are looked at once.
+- Guarantees per person, reported with their spread.
+- Time-shifted null controls for every effect.
 
-**Recover** — Designing bounded, user-confirmed intervention research that can evaluate and learn from physiological response.
+## Status
 
-## Target architecture
-
-This is the target architecture — the closed loop we are working toward:
-
-`EEG + physiology → signal quality → neural-state model → forecast → safety gates → user confirmation → intervention → response learning`
-
-AI is intended to support interpretation, personalization, and workflow coordination. Any stimulation would only proceed through deterministic safety checks and embedded controls that govern eligibility and enforce hardware limits — an unconstrained language model never controls stimulation directly.
-
-## Neural Field Compiler
-
-The Neural Field Compiler is Kahlus's research-derived modeling approach. It treats EEG channels and physiological biomarkers as partial observations of an evolving latent neural state, rather than as isolated readings — a foundation for studying how that state changes over time and how it might respond to intervention.
-
-## Engineering stack
-
-**Current core**
-
-`Python` · `PyTorch` · `MNE` · `NumPy` · `SciPy` · `FastAPI` · `React` · `TypeScript` · `Docker` · `CUDA` · `GitHub Actions` · `LangChain` · `MCP`
-
-**Platform direction — being evaluated**
-
-`Qwen` · `Alibaba Cloud` · `AMD ROCm`
-
-## Research & safety
-
-Kahlus is in active research and prototyping. Any human-use stimulation capability requires engineering validation, informed consent, safety review, and applicable regulatory review before deployment.
-
-If you're a researcher, neurotechnology engineer, embedded-systems builder, or aligned collaborator, **[follow the organization](https://github.com/Kahlus-Technologies)** to see our public work as it opens up.
+Kahlus is in research. All results come from recorded public datasets. No stimulation has been delivered to a person. Any human use needs safety review, informed consent and applicable regulatory review first.
