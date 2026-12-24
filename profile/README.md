@@ -1,7 +1,10 @@
 <div align="center">
 
 <a href="https://github.com/Kahlus-Technologies">
-  <img src="https://avatars.githubusercontent.com/u/304655622?s=460" alt="Kahlus Technologies" width="320" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/kahlus-wordmark-light.svg">
+    <img src="assets/kahlus-wordmark-dark.svg" alt="Kahlus Technologies" width="440" />
+  </picture>
 </a>
 
 <p><strong>When should a closed-loop neurodevice act, and when must it hold back?</strong></p>
